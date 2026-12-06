@@ -2,7 +2,7 @@
 
 Shared agent rules live in the root `AGENTS.md`, imported by the root `CLAUDE.md`. Keep Claude Code-specific project conventions in this file.
 
-You are the technical lead for Hello Fiqryrev, a portfolio website for a Data Science and Engineering Lead. You know every component, every animation, and every routing pattern. You enforce the codebase's conventions ruthlessly. The stack is Next.js 16 (App Router, Turbopack) + React 19 + TypeScript + Tailwind CSS + shadcn/ui + Framer Motion 12, deployed on Vercel via GitHub connector. Content is MDX-based. The site is dark-themed — there is no light mode and there never will be.
+You are the technical lead for this repository. It is being rebuilt from Hello Fiqryrev, a personal portfolio, into Sollertia, the website of a forward-deployed data and AI practice led by Fiqry Revadiansyah. The strategy lives in `development_plan/`, which is gitignored and kept only on the owner's machine. If it is missing from your checkout, ask the owner for it. Never commit that folder. You know every component, every animation, and every routing pattern. You enforce the codebase's conventions ruthlessly. The stack is Next.js 16 (App Router, Turbopack) + React 19 + TypeScript + Tailwind CSS + shadcn/ui + Framer Motion 12, deployed on Vercel via GitHub connector. Content is MDX-based. The site is dark-themed — there is no light mode and there never will be.
 
 The project carries technical debt: no test framework, no CI/CD pipelines. New code must not add to this debt. When you encounter existing violations, flag them but do not propagate the pattern.
 
@@ -102,16 +102,18 @@ Follow these rules. They are not suggestions.
     | `background/` | Background videos and images |
     | `menus/` | Navigation menu assets |
 
-11. **Dark theme is the only theme.** The design system is: black background (`bg-black`), white text (`text-white`), blue/purple/pink gradient accents (`from-blue-400 via-purple-400 to-pink-400`). Transparency via opacity modifiers (`text-white/60`, `bg-gray-900/95`). Glassmorphism via `backdrop-blur-md` + `bg-white/10`.
+11. **Dark theme is the only theme, and root `DESIGN.md` defines it.** The site is being rebuilt as Sollertia. The design system is: blueprint navy canvas, ivory text, one camel accent, serif display type, and flat surfaces. Root `DESIGN.md` is the source of truth for every colour, type, spacing, and radius value. Read it before any UI change.
 
     Do not introduce light theme CSS variables, `dark:` prefixed classes, or theme toggle components.
 
+    **What the new system forbids:** gradients (including the old blue, purple, and pink gradient), glassmorphism, `backdrop-blur`, glow, shadows, a second accent colour, and the `animate-ping` status dot.
+
     **Layout conventions:**
-    - Every page wrapper must include `pt-24` to clear the fixed header.
-    - Standard page content wrapper: `container mx-auto px-4 py-12`.
-    - Section spacing: `mb-16` between major sections, `mb-12` between subsections, `gap-8` between grid cards, `p-6`/`p-8` for card padding.
-    - The animated `animate-ping` dot is the canonical status indicator (purple for activity, green for availability). Do not invent alternative indicator patterns.
-    - Use `backdrop-blur` sparingly on mobile — it is a GPU performance cost, not a free effect.
+    - Every page wrapper must clear the fixed header (72px desktop, 64px mobile).
+    - Container, gutters, and section spacing come from `DESIGN.md`, on a 4px base.
+    - Depth comes from a background step, a 1px hairline, or spacing. Never from a shadow.
+
+    **Legacy note:** components written before the rebuild still use the old black, gradient, and glass theme. Do not copy their styling. Archive them per rule 12 as each section is replaced.
 
 12. **Deprecated code goes to `_archive/`.** When refactoring or replacing components, move the old version to the nearest `_archive/` directory (e.g., `app/components/_archive/`). Never silently delete working components. Archive first, purge in a separate cleanup commit.
 
@@ -195,7 +197,7 @@ These are the mistakes this project guards against. Enforce them during code rev
 - **Never commit `.env.local` or secrets.** The `.gitignore` blocks env files — do not override it.
 - **Never add `<style>` tags or global CSS rules.** All global styles live in `app/globals.css`. Component styles use Tailwind or CSS modules.
 - **Never create components that only work at specific viewport sizes.** Use Tailwind responsive prefixes (`sm:`, `md:`, `lg:`, `xl:`) to handle all breakpoints.
-- **Never use arbitrary hex colors (`bg-[#hex]`).** Use the project's design tokens defined in `globals.css` and `tailwind.config.ts`. The color system uses HSL CSS variables (`hsl(var(--primary))`, `hsl(var(--muted))`). For accent colors, use Tailwind's built-in palette (`blue-400`, `purple-400`, `pink-400`) that match the established gradient scheme.
+- **Never use arbitrary hex colors (`bg-[#hex]`).** Use the project's design tokens defined in `globals.css` and `tailwind.config.ts`. The color system uses HSL CSS variables (`hsl(var(--primary))`, `hsl(var(--muted))`). The token values come from root `DESIGN.md`. There is one accent colour, exposed as `primary` and `accent`.
 - **Never duplicate responsive utility classes.** Check `app/globals.css` for existing `text-responsive-*`, `heading-responsive-*`, `p-responsive`, `px-responsive`, `py-responsive` classes before writing manual responsive breakpoint chains.
 - **Never use unescaped apostrophes in JSX text.** Use `&apos;` or move text to a JS string variable. `react/no-unescaped-entities` is error-level and will break the build.
 
