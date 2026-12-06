@@ -1,6 +1,16 @@
+import { buildPageMetadata, HOME_METADATA } from "@/lib/metadata";
+
 const DIRECT_EMAIL = "fiqryrevadiansyah@gmail.com";
 
-export default function Home() {
+export const metadata = buildPageMetadata({
+  locale: "en",
+  path: "/",
+  title: HOME_METADATA.en.title,
+  description: HOME_METADATA.en.description,
+  isHome: true,
+});
+
+export default function EnglishHome() {
   return (
     <div className="mx-auto flex min-h-[100dvh] max-w-container flex-col justify-between px-gutter-mobile py-section-y-mobile md:px-gutter-tablet lg:px-gutter-desktop lg:py-section-y-desktop">
       <section aria-labelledby="holding-heading" className="space-y-6">
