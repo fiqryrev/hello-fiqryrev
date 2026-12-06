@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://sollertia.id";
 
-const siteTitle =
-  "Sollertia | Forward-deployed data and AI engineering | Fiqry Revadiansyah";
+const siteTitle = "Sollertia | Data & AI Consultant | Fiqry Revadiansyah";
 const siteDescription =
   "Incredible Amalgamation. Sollertia is a forward-deployed data and AI practice led by Fiqry Revadiansyah. I work inside your team and ship to production.";
 
