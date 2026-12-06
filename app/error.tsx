@@ -13,17 +13,16 @@ export default function Error({ error, reset }: ErrorProps) {
   }, [error]);
 
   return (
-    <div className="min-h-screen bg-black flex items-center justify-center px-4">
-      <div className="text-center max-w-md">
-        <h2 className="heading-responsive-sm font-bold text-white mb-4">
-          Something went wrong
-        </h2>
-        <p className="text-white/60 mb-8">
+    <div className="flex min-h-[100dvh] items-center justify-center bg-canvas px-gutter-mobile md:px-gutter-tablet">
+      <div className="max-w-md text-center">
+        <h2 className="heading-md mb-4 text-ink">Something went wrong</h2>
+        <p className="body-md mb-8 text-body">
           An unexpected error occurred. Please try again.
         </p>
         <button
+          type="button"
           onClick={reset}
-          className="px-6 py-3 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 text-white font-medium hover:opacity-90 transition-opacity"
+          className="rounded-pill bg-accent px-6 py-3 type-label text-on-accent transition-colors duration-150 hover:bg-accent-hover"
         >
           Try again
         </button>
