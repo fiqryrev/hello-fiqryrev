@@ -1,8 +1,6 @@
-import createMDX from '@next/mdx'
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  pageExtensions: ['js', 'jsx', 'mdx', 'ts', 'tsx'],
+  pageExtensions: ['js', 'jsx', 'ts', 'tsx'],
   compress: true, // Enable gzip compression
   poweredByHeader: false, // Remove X-Powered-By header for security
   images: {
@@ -81,8 +79,4 @@ const nextConfig = {
   reactStrictMode: true,
 };
 
-const withMDX = createMDX({
-  extension: /\.mdx?$/,
-})
-
-export default withMDX(nextConfig);
+export default nextConfig;
