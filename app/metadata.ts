@@ -1,40 +1,41 @@
-import type { Metadata } from 'next';
+import type { Metadata } from "next";
 
-const baseUrl = 'https://hellofiqryrev.com';
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://sollertia.id";
+
+const siteTitle = "Sollertia | Data & AI Consultant | Fiqry Revadiansyah";
+const siteDescription =
+  "Incredible Amalgamation. Sollertia is a forward-deployed data and AI practice led by Fiqry Revadiansyah. I work inside your team and ship to production.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'Fiqry Revadiansyah — Data Science & Engineering Lead',
-    template: '%s | Fiqry Revadiansyah',
+    default: siteTitle,
+    template: "%s | Sollertia",
   },
-  description:
-    'Portfolio of Fiqry Revadiansyah — Data Science and Engineering Lead specializing in AI/ML, data engineering, and analytics.',
-  authors: [{ name: 'Fiqry Revadiansyah' }],
-  creator: 'Fiqry Revadiansyah',
+  description: siteDescription,
+  authors: [{ name: "Fiqry Revadiansyah" }],
+  creator: "Fiqry Revadiansyah",
   openGraph: {
-    type: 'website',
-    locale: 'en_US',
+    type: "website",
+    locale: "en_US",
     url: baseUrl,
-    siteName: 'Fiqry Revadiansyah',
-    title: 'Fiqry Revadiansyah — Data Science & Engineering Lead',
-    description:
-      'Portfolio of Fiqry Revadiansyah — Data Science and Engineering Lead specializing in AI/ML, data engineering, and analytics.',
+    siteName: "Sollertia",
+    title: siteTitle,
+    description: siteDescription,
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Fiqry Revadiansyah — Data Science & Engineering Lead',
-    description:
-      'Portfolio of Fiqry Revadiansyah — Data Science and Engineering Lead specializing in AI/ML, data engineering, and analytics.',
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
   },
   icons: {
-    icon: '/favicon.ico',
+    icon: "/favicon.ico",
   },
   robots: {
-    index: true,
-    follow: true,
+    index: false,
+    follow: false,
   },
   alternates: {
-    canonical: '/',
+    canonical: "/",
   },
 };

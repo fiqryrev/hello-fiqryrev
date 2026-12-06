@@ -1,69 +1,43 @@
-import React from 'react'
-import './globals.css'
-import { Inter } from 'next/font/google'
-import Header from './components/0-Header'
-import Footer from './components/0-Footer'
-import ScrollToTopButton from './components/0-ScrollToTopButton'
-import { metadata } from './metadata'
+import React from "react";
+import { Inter } from "next/font/google";
+
+import { cn } from "@/lib/utils";
+
+import "./globals.css";
+import { metadata } from "./metadata";
 
 const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap', // Optimize font loading
+  subsets: ["latin"],
+  display: "swap",
   preload: true,
-  fallback: ['system-ui', 'arial'],
-})
+  fallback: ["system-ui", "arial"],
+});
 
-export { metadata }
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Fiqry Revadiansyah',
-  jobTitle: 'Data Science and Engineering Lead',
-  url: 'https://hellofiqryrev.com',
-  sameAs: [
-    'https://linkedin.com/in/fiqryrevadiansyah',
-    'https://github.com/fiqryrev',
-  ],
-  knowsAbout: [
-    'Data Science',
-    'Data Engineering',
-    'Machine Learning',
-    'Artificial Intelligence',
-    'MLOps',
-    'Analytics',
-    'Generative AI',
-  ],
-};
+export { metadata };
 
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
   return (
     <html lang="en" className="h-full">
-      <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
-      <body className={`${inter.className} bg-black text-white min-h-screen flex flex-col m-0 p-0`}>
+      <body
+        className={cn(
+          inter.className,
+          "min-h-[100dvh] m-0 p-0 bg-neutral-950 text-neutral-100 antialiased"
+        )}
+      >
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-purple-600 focus:text-white focus:rounded-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-40 focus:rounded-sm focus:bg-neutral-100 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-neutral-950 focus:outline-none focus:ring-2 focus:ring-neutral-100 focus:ring-offset-2 focus:ring-offset-neutral-950"
         >
-          Skip to main content
+          Skip to content
         </a>
-        <Header />
-        <main id="main-content" className="flex-grow w-full">
+        <main id="main-content" className="w-full">
           {children}
         </main>
-        <Footer />
-        <ScrollToTopButton />
       </body>
     </html>
-  )
+  );
 }

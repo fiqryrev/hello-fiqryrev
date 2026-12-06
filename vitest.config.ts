@@ -9,6 +9,7 @@ export default defineConfig({
     globals: true,
     setupFiles: ["./__tests__/setup.ts"],
     include: ["__tests__/**/*.test.{ts,tsx}", "scripts/**/*.test.{ts,tsx}"],
+    exclude: ["**/node_modules/**", "**/_archive/**"],
     css: false,
   },
   resolve: {
