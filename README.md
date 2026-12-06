@@ -23,7 +23,7 @@ Portfolio website for Fiqry Revadiansyah — Data Science and Engineering Lead. 
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 26
 - npm
 
 ### Setup

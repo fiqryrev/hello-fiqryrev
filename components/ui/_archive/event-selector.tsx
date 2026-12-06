@@ -55,7 +55,6 @@ const EventSelector: React.FC<EventSelectorProps> = memo(({ events }) => {
         timers.push(timer);
       });
     } else {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- initializing animated state for mobile on mount
       setAnimatedOptions(events.map((_, i) => i));
     }
 

@@ -4,7 +4,6 @@ import path from 'path';
 import React from 'react'
 import { notFound } from 'next/navigation'
 import { Metadata } from 'next'
-import dynamic from 'next/dynamic'
 
 interface BlogPostProps {
   params: Promise<{
@@ -42,7 +41,7 @@ export default async function BlogPost({ params }: BlogPostProps) {
     notFound()
   }
 
-  const Content = dynamic(() => import(`../../${slug}.mdx`), { ssr: true })
+  const Content = MDXContent.default
 
   return (
     <article className="prose lg:prose-xl mx-auto">
