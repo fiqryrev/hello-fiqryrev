@@ -17,10 +17,10 @@ Replace real credential values with descriptive placeholders:
 | Variable | Current (real value) | New (placeholder) |
 |---|---|---|
 | `GEMINI_API_KEY` | `your_api_key_here` | `your_gemini_api_key_here` (already OK) |
-| `NEXT_PUBLIC_CHATBOT_API_URL` | `http://149.28.152.97:3000/api/v1/prediction/ae18fce5-...` | `https://your-flowise-host/api/v1/prediction/your-flow-id` |
-| `NEXT_PUBLIC_EMAILJS_SERVICE_ID` | `hellofiqryrev_email` | `your_emailjs_service_id` |
-| `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID` | `hellofiqryrev_contactme` | `your_emailjs_template_id` |
-| `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` | `znZf-mzsyCBJ9qDzb` | `your_emailjs_public_key` |
+| `NEXT_PUBLIC_CHATBOT_API_URL` | `<redacted: retired value>` | `https://your-flowise-host/api/v1/prediction/your-flow-id` |
+| `NEXT_PUBLIC_EMAILJS_SERVICE_ID` | `<redacted: retired value>` | `your_emailjs_service_id` |
+| `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID` | `<redacted: retired value>` | `your_emailjs_template_id` |
+| `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` | `<redacted: retired value>` | `your_emailjs_public_key` |
 
 Add inline comments with where to find each value (Flowise dashboard, EmailJS dashboard, Google AI Studio).
 

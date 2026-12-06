@@ -130,7 +130,8 @@ Add new variables for `mute`, `accent-hover`, `grid-line`, `success`, and `warni
 | Text | Manrope, weights 400 and 600 | Body, navigation, buttons, forms |
 | Annotation | JetBrains Mono, weight 400 | Labels inside artwork only |
 
-- Families are the mockup's choices and are still open (v5 plan, Section 15). Changing a family means changing it here first.
+- Families were approved by the owner on 6 December 2026. Changing a family means changing it here first.
+- Load the annotation face only on pages that carry a drawing.
 - Load with `next/font`. Never a `<link>` to Google Fonts. The current `Inter` import in `app/layout.tsx` is replaced.
 - The annotation face belongs to the drawings. It is not a third text style for content.
 - Italic serif is allowed for one emphasized phrase per headline, in the accent colour.
