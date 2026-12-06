@@ -25,6 +25,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Agent config check
+        run: ./scripts/check-agent-config.sh
+
       - name: Lint
         run: npm run lint
 

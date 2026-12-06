@@ -20,9 +20,9 @@ The skill will coordinate the workflow, but it will not pretend that `SKILL.md` 
 
 Provide one simple entrypoint that:
 
-1. Runs planning with `gpt-5.6-sol` and `high` reasoning.
+1. Runs planning with the planning model, reasoning effort, and sandbox defined in `.agents/skills/worktree-pr-harness/config.json`.
 2. Writes a versioned Markdown plan, asks only material questions, and stops.
-3. Starts execution only after the user answers, using `gpt-5.6-luna` and `xhigh` reasoning.
+3. Starts execution only after the user answers, using the execution model, reasoning effort, and sandbox defined in `.agents/skills/worktree-pr-harness/config.json`.
 4. Creates an isolated feature branch and ignored worktree, implements and validates, then publishes a pull request only with explicit authorization.
 5. Reuses the same branch, worktree, and pull request for revisions.
 6. Cleans up only after the user confirms merge and live GitHub state verifies it.
@@ -91,15 +91,15 @@ The skill hides these mechanics during normal conversation. The CLI remains avai
 | State | Actor | Allowed outcome | Mandatory stop gate |
 |---|---|---|---|
 | `NEW` | launcher | Validate tools, repository, base branch, clean control worktree, and unique run ID. | Refuse on ambiguity, dirty protected paths, or collisions. |
-| `PLANNING` | Sol/high | Inspect read-only context and write plan version `001`. | No branch, worktree, commit, push, or PR. |
+| `PLANNING` | planning profile (`config.json`) | Inspect read-only context and write plan version `001`. | No branch, worktree, commit, push, or PR. |
 | `AWAITING_DECISIONS` | user | Answer only material questions and select authorization scope. | Stop until answers are recorded. |
 | `READY_FOR_EXECUTION` | launcher | Create the exact feature branch and `.worktrees/<run-id>/` worktree after local-work authorization. | Refuse if base, branch, or path changed unexpectedly. |
-| `IMPLEMENTING` | Luna/xhigh | Implement only the approved plan in the feature worktree. | Stay inside the dedicated worktree. |
-| `VALIDATING` | Luna/xhigh | Run the approved checks and write results to state/PR draft metadata. | Stop on failed or skipped required checks. |
+| `IMPLEMENTING` | execution profile (`config.json`) | Implement only the approved plan in the feature worktree. | Stay inside the dedicated worktree. |
+| `VALIDATING` | execution profile (`config.json`) | Run the approved checks and write results to state/PR draft metadata. | Stop on failed or skipped required checks. |
 | `READY_TO_PUBLISH` | user/launcher | Review diff, validation, commit message, and PR draft. | Continue only if the recorded answers explicitly authorized the publish bundle; otherwise stop and ask. |
 | `PR_OPEN` | launcher | Commit, push, create the PR, record URL/number/head/base, and return the link. | Stop immediately after reporting the PR. |
 | `REVISION_REQUESTED` | user | Record revision intent for the same run and PR. | Require explicit update authorization before commit/push. |
-| `REVISING` | Luna/xhigh | Edit and validate the existing feature worktree. | Never create a second PR or switch branches silently. |
+| `REVISING` | execution profile (`config.json`) | Edit and validate the existing feature worktree. | Never create a second PR or switch branches silently. |
 | `AWAITING_MERGE` | user | User states that the PR was merged. | This statement authorizes verification only. |
 | `CLEANUP_AUTHORIZED` | user/launcher | Live `gh` verification confirms merged PR and matching head branch. | Require explicit cleanup authorization. |
 | `CLEANED` | launcher | Remove exact worktree, delete exact local/remote feature branches, switch the primary worktree to `main`, and `git pull --ff-only`. | Refuse if uncommitted work, unpushed commits, identity mismatch, or unmerged PR exists. |
@@ -107,11 +107,11 @@ The skill hides these mechanics during normal conversation. The CLI remains avai
 Every phase is idempotent. Re-running a completed phase reports its recorded result instead of repeating a mutation.
 
 ## Model Orchestration
-The launcher, not `SKILL.md`, pins model selection:
+The launcher, not `SKILL.md`, reads `.agents/skills/worktree-pr-harness/config.json` and pins model selection:
 
 ```bash
-codex exec -m gpt-5.6-sol -c model_reasoning_effort=high ...
-codex exec -C <feature-worktree> -m gpt-5.6-luna -c model_reasoning_effort=xhigh ...
+codex exec -m <config.models.planning.model> -c model_reasoning_effort=<config.models.planning.reasoning> ...
+codex exec -C <feature-worktree> -m <config.models.execution.model> -c model_reasoning_effort=<config.models.execution.reasoning> ...
 ```
 
 Planning and execution are separate sessions. The approved plan, user answers, repository instructions, and run-state manifest are the handoff contract. A fresh execution session is preferable to resuming the planning session because `-C` makes the dedicated worktree the execution root and avoids relying on conversational context for safety-critical state.
@@ -125,7 +125,7 @@ If Codex CLI is missing, nested execution is blocked, the model is unavailable, 
 1. Do not silently use another model or effort.
 2. Complete no mutating phase.
 3. Write or preserve the current plan/state artifact.
-4. Print exact manual handoff commands for a Sol/high planning session or Luna/xhigh execution session.
+4. Print exact manual handoff commands using the planning or execution profile from `.agents/skills/worktree-pr-harness/config.json`.
 5. Require the user to start the correctly configured session and invoke `$worktree-pr-harness resume <run-id>`.
 
 This fallback preserves one workflow and its state while making the model transition user-driven rather than falsely claiming it happened.

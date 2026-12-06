@@ -6,8 +6,13 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import {
+  BASE_BRANCH,
+  HARNESS_CONFIG,
+  HARNESS_CONFIG_RELATIVE,
   MODELS,
+  REMOTE_NAME,
   RUN_ID_PATTERN,
+  RUNNER_NAME,
   assertNoSensitiveText,
   buildCodexCommand,
   buildPrBody,
@@ -40,6 +45,7 @@ function withLocalRepository(callback: (repositoryPath: string) => void) {
     git(["init", "--initial-branch=main"], repositoryPath);
     git(["config", "user.name", "Harness Test"]);
     git(["config", "user.email", "harness.invalid"]);
+    git(["config", "commit.gpgsign", "false"]);
     writeFileSync(join(repositoryPath, ".gitignore"), ".worktrees/\n");
     writeFileSync(join(repositoryPath, "README.md"), "fixture\n");
     git(["add", ".gitignore", "README.md"]);
@@ -105,11 +111,20 @@ describe("worktree PR harness primitives", () => {
     });
   });
 
-  it("pins the two required model and reasoning pairs", () => {
-    expect(MODELS.planning).toMatchObject({ model: "gpt-5.6-sol", reasoning: "high" });
-    expect(MODELS.execution).toMatchObject({ model: "gpt-5.6-luna", reasoning: "xhigh" });
-    expect(buildCodexCommand("planning", "repo", join("fixture", "plan.md")).args).toContain("model_reasoning_effort=high");
-    expect(buildCodexCommand("execution", "repo", join("fixture", "run.md")).args).toContain("model_reasoning_effort=xhigh");
+  it("loads runner, branch, remote, and model settings from config.json", () => {
+    const configPath = join(process.cwd(), HARNESS_CONFIG_RELATIVE);
+    const config = JSON.parse(readFileSync(configPath, "utf8"));
+    expect(HARNESS_CONFIG).toEqual(config);
+    expect(RUNNER_NAME).toBe(config.runner);
+    expect(BASE_BRANCH).toBe(config.baseBranch);
+    expect(REMOTE_NAME).toBe(config.remote);
+    expect(MODELS).toEqual(config.models);
+    const planningCommand = buildCodexCommand("planning", "repo", join("fixture", "plan.md"));
+    const executionCommand = buildCodexCommand("execution", "repo", join("fixture", "run.md"));
+    expect(planningCommand.command).toBe(config.runner);
+    expect(executionCommand.command).toBe(config.runner);
+    expect(planningCommand.args).toContain(`model_reasoning_effort=${config.models.planning.reasoning}`);
+    expect(executionCommand.args).toContain(`model_reasoning_effort=${config.models.execution.reasoning}`);
   });
 
   it("requires explicit answers for local work and records the publish scope", () => {

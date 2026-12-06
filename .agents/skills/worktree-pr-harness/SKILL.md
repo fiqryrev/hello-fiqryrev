@@ -39,9 +39,10 @@ them into shell commands.
 
 ## Guardrails
 
-- Planning runs with `gpt-5.6-sol` at `high`; execution and revisions run with
-  `gpt-5.6-luna` at `xhigh`. The launcher establishes these values because a
-  skill cannot change the active model of its parent conversation.
+- Runner, base branch, remote, and per-phase model, reasoning effort, and
+  sandbox values live exclusively in `config.json` (`.agents/skills/worktree-pr-harness/config.json`).
+  The launcher reads `config.json` because a skill cannot change the active
+  model of its parent conversation.
 - Planning creates only ignored state under `.worktrees/` and stops for
   decisions. It does not create branches, worktrees, commits, pushes, or PRs.
 - Continue requires recorded plan approval and local-work authorization.
