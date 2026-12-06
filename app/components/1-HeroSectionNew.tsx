@@ -8,7 +8,6 @@ import { useVisibility } from '@/lib/use-visibility';
 import { useReducedMotion } from '@/lib/use-reduced-motion';
 
 const HeroSectionNew: React.FC = () => {
-  const [isVisible, setIsVisible] = useState(false);
   const [chatInput, setChatInput] = useState('');
   const { ref: sectionRef, isVisible: isSectionVisible } = useVisibility(0.1);
   const reducedMotion = useReducedMotion();
@@ -17,7 +16,11 @@ const HeroSectionNew: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [chatResponse, setChatResponse] = useState<string | null>(null);
   const [fadeOut, setFadeOut] = useState(false);
-  const [displayDuration, setDisplayDuration] = useState(10);
+
+  const calculatedDuration = chatResponse
+    ? Math.min(Math.max((chatResponse.length / 20) * 1000 + 3000, 10000), 30000)
+    : 10000;
+  const displayDuration = Math.round(calculatedDuration / 1000);
 
   const placeholderQuestions = [
     "Ask me anything...",
@@ -29,10 +32,6 @@ const HeroSectionNew: React.FC = () => {
   ];
 
   useEffect(() => {
-    setIsVisible(true);
-  }, []);
-
-  useEffect(() => {
     const interval = setInterval(() => {
       setPlaceholderIndex((prev) => (prev + 1) % placeholderQuestions.length);
     }, 5000);
@@ -42,19 +41,6 @@ const HeroSectionNew: React.FC = () => {
 
   useEffect(() => {
     if (chatResponse && !isLoading) {
-      setFadeOut(false);
-
-      // Calculate reading time based on character count
-      // Average reading speed: ~200-250 words per minute
-      // Average word length: ~5 characters
-      // So ~1000-1250 characters per minute = ~17-20 characters per second
-      const charCount = chatResponse.length;
-      const baseReadingTime = (charCount / 20) * 1000; // 20 chars per second
-
-      // Clamp between 10 and 30 seconds
-      const calculatedDuration = Math.min(Math.max(baseReadingTime + 3000, 10000), 30000); // Add 3s buffer for user to notice
-      setDisplayDuration(Math.round(calculatedDuration / 1000)); // Convert to seconds for display
-
       const timer = setTimeout(() => {
         setFadeOut(true);
         setTimeout(() => {
@@ -65,7 +51,7 @@ const HeroSectionNew: React.FC = () => {
 
       return () => clearTimeout(timer);
     }
-  }, [chatResponse, isLoading]);
+  }, [chatResponse, isLoading, calculatedDuration]);
 
   const roles = [
     { title: "Data Analytics", icon: Brain, color: "from-blue-400 to-cyan-400" },
@@ -106,7 +92,7 @@ const HeroSectionNew: React.FC = () => {
       <div className="container mx-auto px-4 z-20 relative max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: isVisible ? 1 : 0, y: isVisible ? 0 : 20 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           className="text-center"
         >
@@ -232,6 +218,7 @@ const HeroSectionNew: React.FC = () => {
                       e.preventDefault();
                       e.stopPropagation();
                       setIsLoading(true);
+                      setFadeOut(false);
                       setChatResponse(null);
                       try {
                         const response = await queryChatbot(chatInput);
@@ -256,6 +243,7 @@ const HeroSectionNew: React.FC = () => {
                     e.stopPropagation();
                     if (chatInput.trim() && !isLoading) {
                       setIsLoading(true);
+                      setFadeOut(false);
                       setChatResponse(null);
                       try {
                         const response = await queryChatbot(chatInput);
