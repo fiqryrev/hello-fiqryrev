@@ -119,12 +119,12 @@ describe("worktree PR harness primitives", () => {
     expect(BASE_BRANCH).toBe(config.baseBranch);
     expect(REMOTE_NAME).toBe(config.remote);
     expect(MODELS).toEqual(config.models);
-    expect(buildCodexCommand("planning", "repo", join("fixture", "plan.md")).args).toContain(
-      `model_reasoning_effort=${config.models.planning.reasoning}`
-    );
-    expect(buildCodexCommand("execution", "repo", join("fixture", "run.md")).args).toContain(
-      `model_reasoning_effort=${config.models.execution.reasoning}`
-    );
+    const planningCommand = buildCodexCommand("planning", "repo", join("fixture", "plan.md"));
+    const executionCommand = buildCodexCommand("execution", "repo", join("fixture", "run.md"));
+    expect(planningCommand.command).toBe(config.runner);
+    expect(executionCommand.command).toBe(config.runner);
+    expect(planningCommand.args).toContain(`model_reasoning_effort=${config.models.planning.reasoning}`);
+    expect(executionCommand.args).toContain(`model_reasoning_effort=${config.models.execution.reasoning}`);
   });
 
   it("requires explicit answers for local work and records the publish scope", () => {

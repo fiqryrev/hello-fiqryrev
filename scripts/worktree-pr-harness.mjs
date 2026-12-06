@@ -299,7 +299,7 @@ function requireTool(ctx, command, cwd) {
 export function buildCodexCommand(phase, cwd, outputPath) {
   const settings = phase === "planning" ? MODELS.planning : MODELS.execution;
   return {
-    command: "codex",
+    command: RUNNER_NAME,
     args: [
       "exec",
       "--json",
@@ -491,7 +491,7 @@ function writeManualHandoff(runId, phase) {
   return [
     `Automatic ${phase} orchestration is unavailable for run ${runId}.`,
     "No fallback model or reasoning effort was selected.",
-    `Start a correctly configured Codex session with: codex exec -m ${settings.model} -c model_reasoning_effort=${settings.reasoning} ...`,
+    `Start a correctly configured ${RUNNER_NAME} session with: ${RUNNER_NAME} exec -m ${settings.model} -c model_reasoning_effort=${settings.reasoning} ...`,
     `After completing that phase, resume the recorded run with: npm run pr:harness -- resume ${runId}`,
   ].join("\n");
 }
@@ -626,7 +626,7 @@ function readPlan(state) {
 }
 
 function runPlanning(ctx, state) {
-  requireTool(ctx, "codex", state.repository.primaryWorktree);
+  requireTool(ctx, RUNNER_NAME, state.repository.primaryWorktree);
   const resultPath = join(state.paths.resultsDir, "planning-output.md");
   const prompt = buildCodexPrompt("planning", state.goal);
   const result = runCodex(ctx, "planning", state.repository.primaryWorktree, prompt, resultPath);
@@ -858,8 +858,8 @@ function startRun(ctx, goal, requestedRunId = null) {
   transitionState(state, "PLANNING");
   record(state, "planning-started", { model: MODELS.planning.model, reasoning: MODELS.planning.reasoning }, ctx.now());
   saveState(ctx, state);
-  if (!toolAvailable(ctx, "codex", discovered.repository.primaryWorktree)) {
-    state.blockedReason = "codex --version is unavailable";
+  if (!toolAvailable(ctx, RUNNER_NAME, discovered.repository.primaryWorktree)) {
+    state.blockedReason = `${RUNNER_NAME} --version is unavailable`;
     saveState(ctx, state);
     writeOutput(writeManualHandoff(runId, "planning"));
     return state;
@@ -893,7 +893,7 @@ function continueRun(ctx, runId, answersPath) {
   const currentBase = gitText(ctx, ["rev-parse", `refs/remotes/${REMOTE_NAME}/${BASE_BRANCH}`], repository.primaryWorktree);
   if (currentBase !== state.repository.baseSha) throw new HarnessError(`Base branch changed from ${state.repository.baseSha} to ${currentBase}; create a new plan.`);
   readPlan(state);
-  requireTool(ctx, "codex", repository.primaryWorktree);
+  requireTool(ctx, RUNNER_NAME, repository.primaryWorktree);
   if (existsSync(state.branch.worktreePath)) throw new HarnessError(`Feature worktree collision: ${state.branch.worktreePath}`);
   const branchRef = readOptionalGitText(ctx, ["show-ref", "--verify", `refs/heads/${state.branch.name}`], repository.primaryWorktree);
   if (branchRef) throw new HarnessError(`Feature branch collision: ${state.branch.name}`);
@@ -974,7 +974,7 @@ function reviseRun(ctx, runId, requestPath) {
   if (!request || typeof request.request !== "string" || !request.request.trim()) throw new HarnessError("Revision request must contain a non-empty request string.");
   if (request.authorizeUpdate !== true) throw new HarnessError("Revision requires authorizeUpdate: true before commit and push.");
   const repository = assertStateRepository(ctx, state);
-  requireTool(ctx, "codex", state.branch.worktreePath);
+  requireTool(ctx, RUNNER_NAME, state.branch.worktreePath);
   const livePr = viewPullRequest(ctx, state);
   assertPullRequestIdentity(livePr, state);
   if (livePr.state !== "OPEN") throw new HarnessError(`Cannot revise a PR in state ${livePr.state}.`);
