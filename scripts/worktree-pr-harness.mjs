@@ -14,16 +14,44 @@ import {
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const BASE_BRANCH = "main";
-export const REMOTE_NAME = "origin";
-export const RUN_ID_PATTERN = /^[a-z0-9][a-z0-9-]{2,63}$/;
-export const MODELS = Object.freeze({
-  planning: Object.freeze({ model: "gpt-5.6-sol", reasoning: "high", sandbox: "read-only" }),
-  execution: Object.freeze({ model: "gpt-5.6-luna", reasoning: "xhigh", sandbox: "workspace-write" }),
-});
-
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_REPO_ROOT = resolve(SCRIPT_DIR, "..");
+export const HARNESS_CONFIG_RELATIVE = join(".agents", "skills", "worktree-pr-harness", "config.json");
+const HARNESS_CONFIG_PATH = resolve(DEFAULT_REPO_ROOT, HARNESS_CONFIG_RELATIVE);
+
+function loadHarnessConfig() {
+  const raw = JSON.parse(readFileSync(HARNESS_CONFIG_PATH, "utf8"));
+  const planning = raw?.models?.planning;
+  const execution = raw?.models?.execution;
+  if (!raw?.runner || !raw?.baseBranch || !raw?.remote || !planning?.model || !execution?.model) {
+    throw new Error(`Invalid harness config at ${HARNESS_CONFIG_RELATIVE}`);
+  }
+  return Object.freeze({
+    runner: raw.runner,
+    baseBranch: raw.baseBranch,
+    remote: raw.remote,
+    models: Object.freeze({
+      planning: Object.freeze({
+        model: planning.model,
+        reasoning: planning.reasoning,
+        sandbox: planning.sandbox,
+      }),
+      execution: Object.freeze({
+        model: execution.model,
+        reasoning: execution.reasoning,
+        sandbox: execution.sandbox,
+      }),
+    }),
+  });
+}
+
+export const HARNESS_CONFIG = loadHarnessConfig();
+export const RUNNER_NAME = HARNESS_CONFIG.runner;
+export const BASE_BRANCH = HARNESS_CONFIG.baseBranch;
+export const REMOTE_NAME = HARNESS_CONFIG.remote;
+export const RUN_ID_PATTERN = /^[a-z0-9][a-z0-9-]{2,63}$/;
+export const MODELS = HARNESS_CONFIG.models;
+
 const RUNS_RELATIVE = join(".worktrees", ".worktree-pr-harness", "runs");
 const EXECUTION_CHECKS = ["lint", "type-check", "test", "build"];
 

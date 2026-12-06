@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "./scripts/install-agent-skills.sh --check >/dev/null 2>&1 || ./scripts/install-agent-skills.sh"
+            "command": "./scripts/install-agent-skills.sh --check >/dev/null 2>&1 || ./scripts/install-agent-skills.sh; ./scripts/check-agent-config.sh"
           }
         ]
       }

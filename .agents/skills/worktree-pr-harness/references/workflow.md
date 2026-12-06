@@ -10,15 +10,15 @@ validation. The user owns material decisions and mutation authorization.
 
 1. `start <goal>` resolves the primary `main` worktree, `origin`, and a unique
    run ID. It requires a clean primary worktree and refreshes `origin/main`.
-   It invokes a read-only Sol planning session and stores plan `001` in ignored
+   It invokes a read-only planning session (configured in `config.json`) and stores plan `001` in ignored
    run state. No branch or feature worktree exists at this point.
 2. `continue <run-id> --answers <file>` accepts JSON answers. It requires
    `planApproved: true` and `localWorkAuthorized: true`. The launcher refuses
    branch, path, base, and repository identity collisions. With
    `copyPlansToClaudeDocs: true`, it copies the immutable approved plan into
    the feature worktree's `.claude/docs/` directory.
-3. The execution session runs in `.worktrees/<run-id>/` with the Luna/xhigh
-   configuration. The agent must read repository instructions, implement only
+3. The execution session runs in `.worktrees/<run-id>/` using the execution
+   configuration from `config.json`. The agent must read repository instructions, implement only
    the approved plan, and leave commit, push, and PR operations to the
    launcher. The launcher then runs `git diff --check` and the applicable
    package checks before entering `READY_TO_PUBLISH`.
@@ -29,7 +29,7 @@ validation. The user owns material decisions and mutation authorization.
    `main` pull request. It records the URL and head identity before returning.
 5. `revise <run-id> --request <file>` requires JSON with a non-empty `request`
    and `authorizeUpdate: true`. The same branch and worktree are reused. After
-   the Luna/xhigh revision and fresh validation, the launcher creates a normal
+   the execution-profile revision and fresh validation, the launcher creates a normal
    follow-up commit, pushes normally, and edits the recorded PR body.
 6. `cleanup <run-id> --confirm-merged` verifies the recorded PR live through
    `gh`: it must be `MERGED`, target `main`, and point at the recorded branch.
