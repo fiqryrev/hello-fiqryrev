@@ -37,3 +37,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local-only planning documents and mockups. Never commit.
+/development_plan/
+
+# local-only store for retired credentials and private files. Never commit.
+/.private/
+
+# CV source files, kept locally, not served
+/public/texts/

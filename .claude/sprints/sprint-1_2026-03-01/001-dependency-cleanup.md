@@ -37,7 +37,7 @@ npm uninstall @xenova/transformers cobe react-spring express multer pdf-parse mo
 **Current (lines 10-12):**
 ```typescript
 const response = await fetch(
-  "http://149.28.152.97:3000/api/v1/prediction/ae18fce5-eda7-4163-9eee-5cc5b7cd3a08",
+  "<redacted: retired endpoint>",
 ```
 
 **Replace with:**
@@ -66,7 +66,7 @@ try {
 
 **Also:** Add to `.env.example`:
 ```
-NEXT_PUBLIC_CHATBOT_API_URL=http://149.28.152.97:3000/api/v1/prediction/ae18fce5-eda7-4163-9eee-5cc5b7cd3a08
+NEXT_PUBLIC_CHATBOT_API_URL=<redacted: retired endpoint>
 ```
 
 ---
